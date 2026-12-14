@@ -1,4 +1,4 @@
-# ASEAN Supply Chain Performance Index (SCPI)
+# ASEAN Supply Chain Pressure Index (SCPI)
 
 Monthly supply chain pressure and resilience dashboard for ASEAN (`Indonesia`, `Malaysia`, `Singapore`, and `Thailand`) covering `2020–2026`.
 

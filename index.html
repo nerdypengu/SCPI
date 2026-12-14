@@ -3,10 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASEAN Supply Chain Performance Index (SCPI)</title>
+  <title>ASEAN Supply Chain Pressure Index (SCPI)</title>
   <style>
     * {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -14,14 +18,14 @@
       background: #ffffff;
       color: #1a1f24;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
     .page {
       max-width: 1260px;
       margin: 0 auto;
-      padding: 32px 24px 56px;
+      padding: 32px 24px 48px;
     }
 
     header {
@@ -32,12 +36,12 @@
       gap: 12px 24px;
       padding-bottom: 16px;
       margin-bottom: 24px;
-      border-bottom: 1px solid #e2e6eb;
+      border-bottom: 2px solid #1f4e79;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      font-size: clamp(1.35rem, 2.2vw, 1.8rem);
       font-weight: 600;
       letter-spacing: -0.015em;
       color: #111827;
@@ -49,15 +53,21 @@
       color: #5c6672;
     }
 
-    .direct-link {
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
       font-size: 0.875rem;
+    }
+
+    .top-nav a {
       font-weight: 500;
       color: #1f4e79;
       text-decoration: none;
       border-bottom: 1px solid transparent;
     }
 
-    .direct-link:hover {
+    .top-nav a:hover {
       border-bottom-color: #1f4e79;
     }
 
@@ -78,9 +88,162 @@
       border: 0;
     }
 
+    .section-block {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid #e2e6eb;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #1f4e79;
+    }
+
+    /* Full-width 2-column About + Spec table */
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+      gap: 32px 48px;
+      align-items: start;
+    }
+
+    .about-copy p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #374151;
+    }
+
+    .spec-box {
+      background: #f8fafc;
+      border: 1px solid #e2e6eb;
+      border-top: 2px solid #1f4e79;
+      padding: 16px 20px;
+    }
+
+    .spec-box h3 {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #111827;
+    }
+
+    .spec-list {
+      margin: 0;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0;
+      border-top: 1px solid #e6eaef;
+      font-size: 0.875rem;
+    }
+
+    .spec-row dt {
+      color: #5c6672;
+      font-weight: 500;
+    }
+
+    .spec-row dd {
+      margin: 0;
+      color: #111827;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* Full-width People directory */
+    .people-intro {
+      margin: 0 0 20px;
+      max-width: 92ch;
+      font-size: 0.96rem;
+      color: #374151;
+    }
+
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 32px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .person-item {
+      padding: 14px 0 16px;
+      border-top: 1px solid #e2e6eb;
+    }
+
+    .person-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .person-role {
+      margin: 2px 0 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #1f4e79;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .person-bio {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    /* Contact & Footer bar */
+    .contact-bar {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid #e2e6eb;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px 32px;
+    }
+
+    .contact-copy {
+      font-size: 0.95rem;
+      color: #374151;
+    }
+
+    .contact-copy a {
+      color: #1f4e79;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid #bfd1e0;
+    }
+
+    .contact-copy a:hover {
+      border-bottom-color: #1f4e79;
+    }
+
+    .institution-note {
+      font-size: 0.85rem;
+      color: #5c6672;
+    }
+
+    @media (max-width: 900px) {
+      .about-layout,
+      .people-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 820px) {
       .page {
-        padding: 20px 16px 40px;
+        padding: 20px 16px 36px;
       }
 
       .frame-box {
@@ -94,20 +257,95 @@
   <main class="page">
     <header>
       <div>
-        <h1>ASEAN Supply Chain Performance Index (SCPI)</h1>
-        <p class="meta">Indonesia, Malaysia, Singapore, and Thailand &middot; Monthly Series (2020–2026)</p>
+        <h1>ASEAN Supply Chain Pressure Index (SCPI)</h1>
+        <p class="meta">Institut Teknologi Sepuluh Nopember (ITS) &middot; Aggregate ASEAN &amp; Country Series (2020–2026)</p>
       </div>
-      <a class="direct-link" href="https://app.powerbi.com/view?r=eyJrIjoiNDQ3OTJiNTYtMjNlZC00YTY3LTlmNmYtMjFlNWVhY2YwNzM2IiwidCI6IjFkNTE2OWFjLWM3Y2ItNDI3NS05NzY0LWJmOGM5YzM2NGE0YyIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener">Open in new tab</a>
+      <nav class="top-nav" aria-label="Page sections">
+        <a href="#about">About</a>
+        <a href="#people">People</a>
+        <a href="#contact">Contact</a>
+        <a href="https://app.powerbi.com/view?r=eyJrIjoiNDQ3OTJiNTYtMjNlZC00YTY3LTlmNmYtMjFlNWVhY2YwNzM2IiwidCI6IjFkNTE2OWFjLWM3Y2ItNDI3NS05NzY0LWJmOGM5YzM2NGE0YyIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener">Open in new tab</a>
+      </nav>
     </header>
 
     <div class="frame-box">
       <iframe
-        title="ASEAN Supply Chain Performance Index (SCPI) Dashboard"
+        title="ASEAN Supply Chain Pressure Index (SCPI) Dashboard"
         src="https://app.powerbi.com/view?r=eyJrIjoiNDQ3OTJiNTYtMjNlZC00YTY3LTlmNmYtMjFlNWVhY2YwNzM2IiwidCI6IjFkNTE2OWFjLWM3Y2ItNDI3NS05NzY0LWJmOGM5YzM2NGE0YyIsImMiOjEwfQ%3D%3D"
         frameborder="0"
         allowFullScreen="true">
       </iframe>
     </div>
+
+    <section id="about" class="section-block">
+      <h2 class="section-title">About</h2>
+      <div class="about-layout">
+        <div class="about-copy">
+          <p>
+            The ASEAN Supply Chain Pressure Index (ASCPI) is designed to measure the level of pressure experienced by supply chains across the ASEAN region. The index is constructed using a combination of global and local indicators that capture various sources of supply chain pressure, including transportation disruptions, commodity prices, and macroeconomic conditions. It is calculated at both the aggregate ASEAN level and individually for four major ASEAN economies: Indonesia, Malaysia, Thailand, and Singapore. The index is updated periodically to capture changes in supply chain conditions over time and provide early signals of emerging disruptions. A higher index value indicates greater supply chain pressure, while a lower value reflects relatively more favorable supply chain conditions.
+          </p>
+        </div>
+
+        <aside class="spec-box" aria-label="Index specifications">
+          <h3>Index Specifications</h3>
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>Economies Covered</dt>
+              <dd>Indonesia, Malaysia, Thailand, Singapore</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Frequency &amp; Span</dt>
+              <dd>Monthly (2020–2026)</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="people" class="section-block">
+      <h2 class="section-title">People</h2>
+      <p class="people-intro">
+        The ASEAN Supply Chain Pressure Index (ASCPI) was developed by a team of researchers from Institut Teknologi Sepuluh Nopember (ITS), Surabaya, Indonesia. The research leading to the development of this index was funded by ITS under its 2026 SRG research funding scheme. The research team consists of the following members:
+      </p>
+      <ul class="people-grid">
+        <li class="person-item">
+          <div class="person-name">Professor I Nyoman Pujawan</div>
+          <div class="person-role">Principal Investigator</div>
+          <p class="person-bio">Professor of Supply Chain Engineering at the Department of Industrial and Systems Engineering of ITS.</p>
+        </li>
+        <li class="person-item">
+          <div class="person-name">Mr. Radityo Prasetianto Wibowo</div>
+          <div class="person-role">Data Management Lead</div>
+          <p class="person-bio">Lecturer at the Department of Information Systems of ITS with an expertise in data management.</p>
+        </li>
+        <li class="person-item">
+          <div class="person-name">Mr. Naufal Fikri</div>
+          <div class="person-role">Doctoral Researcher</div>
+          <p class="person-bio">Doctoral student at the Department of Industrial and Systems Engineering of ITS.</p>
+        </li>
+        <li class="person-item">
+          <div class="person-name">Mr. Hans Roberto Widiasmoro</div>
+          <div class="person-role">Research Assistant</div>
+          <p class="person-bio">Former research assistant for this project who has worked in the area of logistics and supply chain management.</p>
+        </li>
+        <li class="person-item">
+          <div class="person-name">Ms. Eugenia Indrawan</div>
+          <div class="person-role">Research Team Member</div>
+          <p class="person-bio">Student at the Department of Information Systems of ITS.</p>
+        </li>
+      </ul>
+    </section>
+
+    <footer id="contact" class="contact-bar">
+      <div class="contact-copy">
+        <strong style="color:#111827;">Contact:</strong>
+        If you have any question about this research project please contact us at
+        <a href="mailto:pujawan@ie.its.ac.id">pujawan@ie.its.ac.id</a>.
+      </div>
+      <div class="institution-note">
+        Institut Teknologi Sepuluh Nopember (ITS), Surabaya &middot; 2026 SRG Research Funding Scheme
+      </div>
+    </footer>
   </main>
 </body>
 </html>
